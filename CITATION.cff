@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying preprint when using this result."
+title: "Inapproximability of global sufficient decision datasets"
+authors:
+  - family-names: Wang
+    given-names: Yuanhongde
+    orcid: https://orcid.org/0009-0002-0915-1481
+    website: https://github.com/zianyan233
+type: software
+version: 1.0.0
+date-released: "2026-12-15"
+license: MIT
+keywords:
+  - linear optimization
+  - hardness of approximation
+  - sufficient decision datasets
+  - Lean 4
+preferred-citation:
+  type: unpublished
+  title: "Inapproximability of global sufficient decision datasets"
+  authors:
+    - family-names: Wang
+      given-names: Yuanhongde
+      orcid: https://orcid.org/0009-0002-0915-1481
+  year: 2026
+  notes: "Independent preprint, December 2026."

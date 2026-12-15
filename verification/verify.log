@@ -1,0 +1,8 @@
+Z3 5.5.0 QF_LRA / Fraction
+n=1 m=4 bases=21 vertices=10 formulas=4 sat=3 unsat=1 cone_checks=40 reachable=24
+n=2 m=3 bases=56 vertices=16 formulas=18 sat=16 unsat=2 cone_checks=288 reachable=180
+n=3 m=2 bases=126 vertices=24 formulas=256 sat=255 unsat=1 cone_checks=6144 reachable=4096
+n=2 m=9 bases=364 vertices=40 formulas=3 sat=2 unsat=1 cone_checks=120 reachable=57
+PASS  nondegeneracy, full optimizer ties, raw-cost reachability, affine ranks
+cube: thresholds=16 yes=13 no=3 vertex_checks=1446
+PASS  cube priors, positive lifted variables, ties and affine ranks

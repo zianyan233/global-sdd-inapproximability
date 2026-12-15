@@ -1,0 +1,13 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+lean -j 4 -DwarningAsError=true -o .lake/build/lib/lean/GlobalSDD.olean GlobalSDD.lean
+'GlobalSDD.round_of_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalSDD.tie_of_sat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalSDD.opt_of_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalSDD.kernel_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalSDD.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalSDD.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalSDD.raw_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalSDD.raw_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalSDD.raw_distinguish' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build succeeded

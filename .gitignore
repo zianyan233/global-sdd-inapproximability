@@ -1,0 +1,11 @@
+.codex-tasks/
+.lake/
+__pycache__/
+*.pyc
+*.aux
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+paper/*.log
+/dist/

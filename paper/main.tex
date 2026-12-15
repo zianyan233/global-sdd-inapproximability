@@ -1,0 +1,371 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,hmargin=0.99in,vmargin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor}
+\definecolor{link}{RGB}{15,73,114}
+\usepackage[colorlinks=true,allcolors=link,pdfauthor={Yuanhongde Wang},
+pdftitle={Inapproximability of global sufficient decision datasets}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathcal C}
+\newcommand{\opt}{\operatorname{opt}}
+\newcommand{\NP}{\mathsf{NP}}
+\newcommand{\PP}{\mathsf{P}}
+\newcommand{\argmin}{\operatorname*{arg\,min}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\smallhead}[1]{\par\medskip\noindent\textbf{#1.}\enspace}
+\setlength{\emergencystretch}{1em}
+\title{\vspace{-0.40in}\bfseries Inapproximability of global sufficient\\ decision datasets}
+\author{Yuanhongde Wang}
+\date{15 December 2026 \quad $\cdot$ \quad Independent preprint}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For a linear program with an unknown cost in an open polyhedral prior, a
+global sufficient decision dataset is a fixed list of linear measurements
+determining the entire optimal face. We answer the approximation question
+of Ye, Amin and {\"O}zda{\u g}lar (COLT 2026, \S7).
+For each fixed $0<\varepsilon<1$, a polynomial-time
+$d^{1-\varepsilon}$-approximation in cost dimension $d$ would imply
+$\PP=\NP$. Both sides of the gap have positive optimum.
+One reduction gives a nondegenerate totally unimodular system with right-hand
+sides in $\{1,2\}$. A second gives a nondegenerate system with a translated
+open cube of side length two as cost prior. The common construction adds a simplex to a box.
+A single attainable cost can make the entire simplex optimal after optimizing
+over the box, forcing as many new measurements as the dimension of the simplex.
+\end{abstract}
+
+\section{The question and the gap}
+Let $X=\{u\in\R^d:Au=b,\ u\ge0\}$ be nonempty and bounded, with $A$ of
+full row rank. The prior $\C$ is a nonempty bounded intersection of strict
+linear halfspaces in $\R^d$. Input data are rational and given explicitly
+in binary. Write $X^*(c)=\argmin_{u\in X}\ip{c}{u}$.
+A global sufficient decision dataset (SDD) of size $r$ gives a linear map
+$L:\R^d\to\R^r$, with one query per row, such that
+\begin{equation}\label{eq:suff}
+ c,c'\in\C,\quad Lc=Lc' \quad\Longrightarrow\quad X^*(c)=X^*(c').
+\end{equation}
+This is Definition~1 of \cite{ye} in equivalent form. The decoder assigns to
+each attainable reading its common optimizer set. Repeated queries can
+be dropped. Write $\opt(X,\C)$ for the least $r$. The lower bounds
+allow arbitrary real rows and unlimited decoding power.
+
+Ye, Amin and {\"O}zda{\u g}lar \cite[\S7, p.~6935]{ye} ask whether one
+can compute a global SDD within a constant factor of the minimum.
+As in their hardness results, we ask for a polynomial-time algorithm.
+It must produce a sufficient dataset. The approximation concerns its size.
+The exact hardness in \cite{ye} includes instances where testing zero
+measurements is hard. We avoid zero optima and impose their Assumption~12,
+which requires every vertex to have exactly $\operatorname{rank} A$ positive
+coordinates. A separate preprint \cite{flow} treats exact computation
+on nondegenerate flows by a Turing reduction and explicitly leaves
+approximation outside its scope.
+
+\begin{theorem}\label{thm:main}
+Unless $\PP=\NP$, no polynomial-time algorithm can always output
+a global SDD of size at most $d^{1-\varepsilon}\opt(X,\C)$, for any fixed
+$0<\varepsilon<1$. This holds with $\opt\ge1$ and nondegeneracy in
+each of the following two classes separately.
+\begin{enumerate}
+\item The equality matrix is totally unimodular with entries in $\{0,1\}$
+and $b$ has entries in $\{1,2\}$.
+\item The prior is $c_0+(-1,1)^d$ for an integer vector $c_0$, and $A,b$
+are integral.
+\end{enumerate}
+The same conclusion holds for every fixed constant approximation factor.
+\end{theorem}
+
+\section{How an optimal face forces measurements}
+
+\begin{lemma}\label{lem:ties}
+If $c\in\C$ and $u,v\in X^*(c)$, then $u-v$ lies in the row
+space of every sufficient $L$.
+\end{lemma}
+\begin{proof}
+For every $w\in\ker L$, openness gives a $\delta>0$ with
+$c+\delta w\in\C$. By \eqref{eq:suff}, $u,v$ still tie at the perturbed
+cost. Subtracting the two tie equations gives $\ip{w}{u-v}=0$.
+\end{proof}
+
+In particular the row space must contain the direction spaces of all
+attainable optimal faces simultaneously. For clarity, the following
+argument gives the full dimension formula of Bennouna et al.~\cite{ben}
+as stated in \cite[Corollary~4]{ye}. Let $V$ consist of the vertices of $X$
+optimal somewhere in $\C$. Then
+\begin{equation}\label{eq:aff}
+  \opt(X,\C)=\dim\operatorname{aff} V.
+\end{equation}
+Indeed, along a segment in $\C$ between costs exposing any two such vertices,
+the optimality intervals of the finitely many vertices are closed and cover
+the segment. The intersection graph of the nonempty intervals is connected,
+since two disjoint nonempty closed unions cannot partition the segment.
+The chosen vertices are therefore joined by a chain of ties.
+By Lemma~\ref{lem:ties}, their difference is in the row space. Conversely,
+measuring a basis of the span of these differences determines every pairwise
+comparison on $V$. This gives all optimal vertices and hence their convex
+hull, the full optimal face. The reductions below also exhibit the necessary
+ties and the sufficient queries directly.
+
+\subsection{A common decision polytope}
+Fix positive integers $n,m$. Use $2n+m+1$ nonnegative variables
+$(p,q,z,s)$, with $p,q\in\R^n$, $z\in\R^m$, and $s$ scalar.
+Impose the $n+1$ equations
+\begin{equation}\label{eq:standard}
+  p_i+q_i+s=2\quad (1\le i\le n),\qquad s+\sum_{j=1}^m z_j=1 .
+\end{equation}
+All columns are unit vectors except for the all-ones column of $s$.
+The unit columns span, and expanding any square minor along unit columns
+shows total unimodularity. Every feasible point has at least one positive
+entry per pair $(p_i,q_i)$ and at least one in $(z,s)$. At a vertex the
+positive columns are independent, since a dependence would give a small
+feasible perturbation in both directions. Thus there is exactly one positive
+entry in each group. Every such choice gives a vertex, since its zero
+coordinates and the equations uniquely specify a feasible point.
+In particular the LP is nondegenerate.
+
+Put $x=p-q$ and $Z=\sum_j z_j$. The equations give a bijection with
+\begin{equation}\label{eq:reduced}
+ z\ge0,\qquad Z\le 1,\qquad |x_i|\le 1+Z .
+\end{equation}
+The inverse is $p_i=(1+Z+x_i)/2$, $q_i=(1+Z-x_i)/2$, $s=1-Z$.
+For raw costs $(P,Q,R,S)$ on $(p,q,z,s)$ put
+\begin{equation}\label{eq:effective}
+ a_i=(P_i-Q_i)/2,\qquad b_i'=(P_i+Q_i)/2,\qquad
+ h_j=R_j-S+\sum_i b_i'.
+\end{equation}
+Up to the constant $S+\sum_i b_i'$, the objective is
+$\ip{a}{x}+\ip{h}{z}$. At fixed $z$ its minimum equals
+\begin{equation}\label{eq:min}
+  -H(a)+\sum_j (h_j-H(a))z_j,\qquad H(a)=\sum_i |a_i|.
+\end{equation}
+Indeed, each interval independently contributes $-(1+Z)|a_i|$.
+When $a_i=0$ every point of that interval is optimal.
+
+\begin{lemma}\label{lem:gap}
+Suppose $X$ is given by \eqref{eq:reduced} through an injective affine
+parametrization, with raw costs giving the above objective up to a constant
+and with $a,h$ linear in the costs. Suppose some cost in the open prior
+gives $a=0$ and all $h_j>0$.
+\begin{enumerate}
+\item If $h_j>H(a)$ for every $j$ at every cost in the prior, then
+$\opt=n$.
+\item If some cost in the prior gives $h_j=H(a)$ for all $j$, then
+$\opt=n+m$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+At the first cost the face $z=0$, $x\in[-1,1]^n$ is optimal.
+This forces $n$ independent directions by Lemma~\ref{lem:ties}.
+In case 1 every optimum has $z=0$ by \eqref{eq:min}.
+The $n$ readings of $a$ then determine the whole optimal face.
+In case 2 the minimum in \eqref{eq:min} is constant on the simplex.
+Choose $w_i=-1$ for $a_i\ge0$ and $w_i=1$ otherwise. The points
+$(w,0)$ and $(2w,e_j)$ for every $j$ all minimize. The differences
+$(w,e_j)$ are independent modulo the $x$-directions, as projection
+onto $z$ shows. An injective affine map preserves this independence
+of differences. This forces $n+m$ measurements, and reading $a,h$ suffices.
+\end{proof}
+
+\section{Encoding three-literal clauses in the prior}
+Let $F$ be a 3-CNF on $n\ge1$ variables. Clause positions may repeat.
+For a literal $\ell$ on variable $i$, put $f_\ell(a)=a_i$ if it is positive
+and $f_\ell(a)=-a_i$ otherwise. In the coordinates of
+\eqref{eq:effective}, take the following prior.
+\begin{align}
+ |a_i|&<1,\quad |b_i'|<1,\quad |S|<1,\qquad n-\tfrac12<h_j<n,
+   \label{eq:prior}\\
+ f_{\ell_1}(a)+f_{\ell_2}(a)+f_{\ell_3}(a)&>-\tfrac32
+ \qquad ((\ell_1,\ell_2,\ell_3)\in F).\nonumber
+\end{align}
+These are strict rational linear inequalities in the raw costs. The change
+to $(a,b',h,S)$ is invertible by $P_i=b_i'+a_i$, $Q_i=b_i'-a_i$,
+$R_j=h_j+S-\sum_i b_i'$. Hence the prior is bounded.
+It contains $a=b'=0$, $S=0$, $h_j=n-1/4$ and is open in the full space.
+
+\begin{proposition}\label{prop:cnf}
+For \eqref{eq:standard} and \eqref{eq:prior}, the minimum size equals
+$n$ if $F$ is unsatisfiable and $n+m$ if $F$ is satisfiable.
+\end{proposition}
+\begin{proof}
+If $H(a)>n-1/2$, then $\sum_i(1-|a_i|)<1/2$. All summands are
+nonnegative, so each $|a_i|>1/2$. Assign variable $i$ true for
+$a_i\ge0$ and false otherwise. A false clause would score less than
+$-3/2$, contradicting its inequality. Thus unsatisfiability forces
+$H(a)\le n-1/2<h_j$ for all $j$.
+
+Conversely, from a satisfying assignment choose $a_i$ of magnitude
+$\lambda=1-1/(4n)$, positive on true variables and negative on false ones.
+Every clause scores at least $-\lambda>-3/2$, and $H(a)=n-1/4$.
+Set $b'=0$, $S=0$ and $h_j=n-1/4$ for every $j$. This cost lies
+strictly in the prior and gives the simultaneous tie of
+Lemma~\ref{lem:gap}. The two conclusions follow.
+\end{proof}
+
+\section{Independent costs via an integral lift}
+We next put all the combinatorial information into a system of equalities
+and the center of a cube. Let $G=(V,E)$ be an unweighted graph with
+$n=|E|\ge1$, no isolated vertices, and a cut threshold $1\le k\le n$.
+Orient every edge arbitrarily and write $B$ for the signed incidence
+matrix with column $e_u-e_v$ for edge $i=(u,v)$. Define
+\[
+ M=2n+3,\qquad T=M(2k-1).
+\]
+In addition to \eqref{eq:standard}, use one nonnegative variable per
+vertex, determined by
+\begin{equation}\label{eq:lift}
+ y_v=M\big(2n+1+(B(p-q))_v\big) \qquad(v\in V).
+\end{equation}
+Since $|p_i-q_i|\le2$, all these variables are at least $M$.
+The lifted polytope is an affine copy of the original. Its vertices
+acquire exactly $|V|$ more positive coordinates, and the identity block
+on $y$ raises the row rank by $|V|$. This preserves nondegeneracy.
+
+Allow each raw cost to vary independently in $(-1,1)$ except $R_j$,
+which varies in $(T-1,T+1)$. Denote the costs on $y$ by $\eta$.
+The new effective coefficients, with $b'_i=(P_i+Q_i)/2$, are
+\[
+ a_i=(P_i-Q_i)/2+M(\eta_u-\eta_v)\quad (i=(u,v)),\qquad
+ h_j=R_j-S+\sum_i b_i'.
+\]
+Indeed \eqref{eq:lift} adds $M\ip{B^\top\eta}{x}$ up to a constant.
+The center of this cube gives $a=0$ and $h_j=T>0$.
+
+\begin{proposition}\label{prop:cut}
+The minimum size in the cube construction is $n+m$ if $G$ has a cut of
+size at least $k$, and $n$ otherwise.
+\end{proposition}
+\begin{proof}
+Let $r$ be the maximum cut size. For $\eta\in[-1,1]^V$,
+\[
+  \sum_{(u,v)\in E}|\eta_u-\eta_v|\le2r .
+\]
+For example, put vertices with $\eta_v\ge t$ on one side of a cut.
+Integrating its cardinality over $-1\le t\le1$ gives the left side.
+If $r\le k-1$, then for every cost in the cube,
+\[
+ H(a)< n+2M(k-1),\qquad
+ h_j>T-2-n=2M(k-1)+n+1.
+\]
+These estimates allow all perturbations in $P,Q,R,S$ simultaneously.
+
+If $r\ge k$, take signs $\sigma_v\in\{-1,1\}$ of a maximum cut and
+put $\eta_v=\sigma_v(2k-1)/(2r)$. These are strictly interior coordinates.
+Keep the other costs at the center. Only crossing edges contribute, giving
+$H(a)=Mr(2k-1)/r=T=h_j$ for every $j$.
+Applying Lemma~\ref{lem:gap} proves both assertions.
+\end{proof}
+
+\section{Complexity consequences}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Use 3-SAT \cite{karp} for Proposition~\ref{prop:cnf} and Simple Max Cut
+\cite{gjs} for Proposition~\ref{prop:cut}. We can duplicate literals to
+pad clauses of length one or two. Empty clauses or trivial inputs can be
+decided directly. Variables can be renumbered consecutively, and isolated
+graph vertices deleted. The dimensions are
+$d=2n+m+1$ and $d=2n+m+1+|V|$ respectively, so $d\le m+4n+1$
+in both cases. The systems have polynomially many explicitly writable
+entries for polynomial $m$. The prior in \eqref{eq:prior} uses two bounds
+per coordinate and one inequality per clause. Substitution in
+\eqref{eq:effective} has polynomial bit cost. In the cube construction
+even the largest coefficients and right-hand sides have magnitude $O(n^2)$.
+
+For a fixed factor at most an integer $K\ge1$, set $m=Kn$. A sufficient
+output on a yes instance has at least $n+m>Kn$ rows, whereas an
+approximation on a no instance has at most $Kn$ rows. Thus a single
+call decides the respective NP-complete problem just by counting.
+
+For fixed $0<\varepsilon<1$, choose a fixed integer $a_0\ge1/\varepsilon$
+and set $m=(6n)^{a_0}$. Then $d\le2m$, $m^\varepsilon\ge6n$, and
+\[
+ n d^{1-\varepsilon}\le 2n m^{1-\varepsilon}\le m/3<n+m.
+\]
+Testing whether the size is at least $n+m$ now distinguishes the cases.
+This proves the claim in the ordinary deterministic bit model.
+\end{proof}
+
+The ratio uses the ambient dimension. The length of a dense
+encoding can be larger. A randomized algorithm meeting the same guarantees with
+probability at least $2/3$ on every input would put $\NP$ in
+$\mathsf{BPP}$ by the same test. Even if only a number in
+$[\opt/K,K\opt]$ is requested, $m=K^2n$ separates the two intervals.
+These arguments require no zero-size instance.
+
+\begin{corollary}\label{cor:np}
+On the rational LPs and open priors of Section~1, deciding whether
+$\opt\ge t$ is NP-complete, with many-one hardness already in either
+class of Theorem~\ref{thm:main}. If $\PP=\NP$, an exact minimum SDD can
+be constructed in polynomial time.
+\end{corollary}
+\begin{proof}
+Use $m=1$ and $t=n+1$ for hardness. For membership, \eqref{eq:aff}
+reduces the claim to exhibiting $t+1$ affinely independent reachable
+vertices when $0\le t\le d$. Vertices have polynomial bit length by
+the determinant bound on basic solutions. One can check extremality
+by independence of the columns indexed by positive coordinates.
+
+For a candidate vertex $u$, write the prior as $Dc<g$.
+A certificate of reachability consists of $c$, an unrestricted
+dual vector $\pi$, and $\delta>0$ satisfying
+\[
+ Dc+\delta\mathbf{1}\le g,\qquad \delta\le1,\qquad
+ A^\top\pi\le c,\qquad b^\top\pi=c^\top u .
+\]
+This system with positive $\delta$ is feasible exactly for reachable
+vertices by LP duality and strict feasibility of the prior inequalities
+at the chosen cost. Polynomial bit witnesses exist by maximizing $\delta$
+with $0\le\delta\le1$, splitting free variables, and taking an optimal
+basic solution. A positive optimum remains positive there. Thus all
+checks use polynomially many bits. The input conditions in Section~1
+can themselves be tested by rational linear programming.
+If $\PP=\NP$, find the maximum $t$ by threshold queries and recover
+a certificate by asking about successive bit prefixes of a padded witness.
+Subtracting the first vertex from each of the others gives an optimal
+dataset by \eqref{eq:aff} and its proof.
+\end{proof}
+
+\smallhead{Scope of verification}
+The accompanying Lean development proves the 3-CNF gap for arbitrary
+finite sizes, including the standard-form objective, the full optimizer
+sets, and the counting test for a constant approximation. Its lower bound
+perturbs costs in the kernel of the reading map at each of two ties.
+The input-size and complexity arguments, total unimodularity,
+nondegeneracy, and the graph construction are proved here.
+Independent finite tests enumerate bases and use exact rational linear
+arithmetic to determine reachable vertices. The repository records the
+tests, theorem names and axiom audit.
+
+\smallhead{Disclosure}
+AI assistance was used for the research, writing, implementation and
+internal review. This is an independent preprint.
+
+\begin{thebibliography}{9}
+\bibitem{ben}
+O.~Bennouna, A.~Bennouna, S.~Amin and A.~Ozdaglar.
+\href{https://proceedings.neurips.cc/paper_files/paper/2025/hash/f2865c76810f9f702f52fd3e4150a296-Abstract-Conference.html}{What data enables optimal decisions? An exact characterization for linear optimization}.
+\emph{Advances in Neural Information Processing Systems} 38 (2025).
+\bibitem{flow}
+DannyExperiments.
+\href{https://github.com/DannyExperiments/minimum-measurement-dimension-flows}{Minimum measurement dimension for capacitated network flows}.
+Research release v1.0.0, 27 November 2026.
+\href{https://doi.org/10.5281/zenodo.24570846}{doi:10.5281/zenodo.24570846}.
+\bibitem{gjs}
+M.~R.~Garey, D.~S.~Johnson and L.~Stockmeyer.
+\href{https://doi.org/10.1016/0304-3975(76)90059-1}{Some simplified NP-complete graph problems}.
+\emph{Theoretical Computer Science} 1 (1976), 237--267.
+\bibitem{karp}
+R.~M.~Karp.
+\href{https://doi.org/10.1007/978-1-4684-2001-2_9}{Reducibility among combinatorial problems}.
+In \emph{Complexity of Computer Computations}, Plenum, 1972, pp.~85--103.
+\bibitem{ye}
+Y.~Ye, S.~Amin and A.~{\"O}zda{\u g}lar.
+\href{https://proceedings.mlr.press/v336/ye26a.html}{Learning decision-sufficient representations for linear optimization}.
+\emph{Proceedings of the 39th Conference on Learning Theory},
+PMLR 336 (2026), 6924--6975.
+\end{thebibliography}
+\end{document}
