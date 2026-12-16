@@ -1,0 +1,24 @@
+{
+  "title": "Inapproximability of global sufficient decision datasets",
+  "authors": [
+    {
+      "name": "Yuanhongde Wang",
+      "orcid": "0009-0002-0915-1481"
+    }
+  ],
+  "date": "2026-12-15",
+  "status": "preprint",
+  "version": "1.0.0",
+  "license": "MIT",
+  "pdf": "paper/main.pdf",
+  "tex": "paper/main.tex",
+  "abstract": "Unless P = NP, no polynomial-time algorithm can always return a global sufficient decision dataset within a factor d^(1−ε) of minimum size for any fixed 0 < ε < 1, where d is the cost dimension. The optimum is positive and the linear programs are nondegenerate. Two separate reductions give a totally unimodular system or a translated open cube of possible costs.",
+  "problemSources": [
+    {
+      "label": "COLT 2026 · Ye, Amin and Özdağlar, §7, global SDD approximation, p. 6935 (PDF p. 12)",
+      "url": "https://raw.githubusercontent.com/mlresearch/v336/main/assets/ye26a/ye26a.pdf#page=12"
+    }
+  ],
+  "verification": "Lean 4.33.1 checks the 3-CNF size gap for arbitrary real linear measurements and the constant-factor counting implication. The paper proves the bit and complexity bounds, nondegeneracy, total unimodularity, the separate cube-prior reduction and the threshold classification.",
+  "aiDisclosure": "AI tools assisted research, writing, formalization and internal checks. This independent preprint has not been externally peer reviewed."
+}

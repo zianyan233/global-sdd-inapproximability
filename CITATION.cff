@@ -24,3 +24,15 @@ preferred-citation:
       orcid: https://orcid.org/0009-0002-0915-1481
   year: 2026
   notes: "Independent preprint, December 2026."
+references:
+  - type: conference-paper
+    title: "Learning Decision-Sufficient Representations for Linear Optimization"
+    authors:
+      - family-names: Ye
+        given-names: Yuhan
+      - family-names: Amin
+        given-names: Saurabh
+      - family-names: Özdağlar
+        given-names: Asuman
+    year: 2026
+    url: "https://proceedings.mlr.press/v336/ye26a.html"

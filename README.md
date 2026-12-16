@@ -1,42 +1,20 @@
 # Inapproximability of global sufficient decision datasets
 
-[Preprint (PDF)](paper/main.pdf) · [LaTeX](paper/main.tex) · [Source question](TARGET.md) · [Review](REVIEW.md) · [Status](STATUS.md)
+Yuanhongde Wang ([ORCID](https://orcid.org/0009-0002-0915-1481)) · Independent preprint · 15 December 2026
 
-**No polynomial-time constant-factor approximation exists unless P = NP.** This answers the global dataset approximation question of [Ye, Amin and Özdağlar, COLT 2026, §7](https://raw.githubusercontent.com/mlresearch/v336/main/assets/ye26a/ye26a.pdf#page=12).
+[Paper](paper/main.pdf) · [LaTeX](paper/main.tex) · [Lean proof map](lean/README.md) · [Verification](STATUS.md) · [MIT license](LICENSE)
 
-A global sufficient decision dataset (SDD) is a fixed set of linear measurements of an unknown cost vector. From the readings one must be able to recover the entire optimizer set of a given linear program for every allowed cost. We minimize the number of measurements. For every fixed $0<\varepsilon<1$, even a $d^{1-\varepsilon}$-approximation would imply P = NP, where $d$ is the number of cost coefficients.
+**Problem source:** [COLT 2026 · Ye, Amin and Özdağlar, §7, global SDD approximation, p. 6935 (PDF p. 12)](https://raw.githubusercontent.com/mlresearch/v336/main/assets/ye26a/ye26a.pdf#page=12), last sentence of “Hardness beyond degeneracy and approximability” in [Learning Decision-Sufficient Representations for Linear Optimization](https://proceedings.mlr.press/v336/ye26a.html).
 
-Both reductions use nondegenerate standard-form LPs and bounded, open, full-dimensional cost priors. The minimum is always positive.
+> Moreover, it is open whether one can compute a global SDD whose cardinality is within a constant factor of the minimum.
 
-| Reduction | Additional restriction | No instance | Yes instance |
-| --- | --- | ---: | ---: |
-| 3-SAT on $n$ variables | Totally unimodular equality matrix, right-hand sides 1 and 2 | $n$ | $n+m$ |
-| Max Cut on $n$ edges | Independent cost intervals of equal width | $n$ | $n+m$ |
+**No polynomial-time constant-factor approximation exists unless P = NP.** For every fixed $0<\varepsilon<1$, even a factor of $d^{1-\varepsilon}$ would imply P = NP, where $d$ is the number of cost coefficients. A single fixed list of linear measurements must determine the entire optimizer set for every admissible cost. Only the number of measurements is approximated.
 
-## Why the gap can be large
+Both reductions use nondegenerate standard-form linear programs, bounded open full-dimensional priors and positive optima. In each case the minimum is $n$ on no instances and $n+m$ on yes instances. The additional restrictions hold **separately**:
 
-The LP has a simplex of dimension $m$. Moving away from its origin expands a box in $n$ other coordinates. At one cost, the entire box over the origin is optimal, forcing $n$ independent measurements. In a no instance every optimizer remains over the origin. In a yes instance a second cost makes the optimized value constant over the simplex. This forces $m$ more independent measurements.
+- The 3-SAT construction uses a totally unimodular equality matrix with right-hand sides in $\{1,2\}$.
+- The Max Cut construction uses a translated open cube of side length two as its cost prior.
 
-For an integer approximation factor $K$, take $m=Kn$. In a no instance an approximation returns at most $Kn$ queries. In a yes instance every sufficient dataset has at least $(K+1)n$. Counting the returned queries decides the original problem.
+COLT is the venue of the source problem, not this preprint.
 
-## What was verified
-
-- [Lean 4.35.0 with Mathlib](lean/GlobalSDD.lean) proves the exact 3-SAT gap, including the original standard-form variables and all real linear measurement maps, and the constant-factor counting implication. See the [proof map](lean/README.md) and [axiom audit](lean/build.log).
-- The [paper](paper/main.pdf) proves the complexity and encoding statements, total unimodularity, nondegeneracy, the separate cube-prior reduction, and NP-completeness of the size threshold.
-- [Exact checks](verification/README.md) cover 281 formulas and 16 graph thresholds. The [saved output](verification/verify.log) reports 8,038 tests of vertex reachability. These finite checks use rational elimination and Z3 linear real arithmetic.
-
-## Reproduction
-
-Run from the repository root in a Python environment with pip, with Lean managed by elan and pdfLaTeX installed. The manifest pins Mathlib. Skip the cache command if the matching packages are already available.
-
-```sh
-python3 -m pip install -r verification/requirements.txt
-python3 verification/verify.py | diff -u verification/verify.log -
-./lean/locked.sh lake exe cache get $(awk '/^public import / {print $3}' lean/GlobalSDD.lean)
-./lean/check.sh | diff -u lean/build.log -
-(cd paper && pdflatex -halt-on-error main.tex && pdflatex -halt-on-error main.tex)
-```
-
-The Lean version line may vary by platform. [check.sh](lean/check.sh) also supports a preinstalled package cache. The reference run used that option. Both Lean scripts use the sprint build lock.
-
-Yuanhongde Wang (zianyan233), December 2026. Independent preprint with AI assistance for research, drafting, implementation and internal review. No external peer review is claimed.
+AI tools assisted research, writing, formalization and internal checks. This independent preprint has not been externally peer reviewed.

@@ -19,6 +19,5 @@ Readings may be indexed by any finite type. An ordered list with repetitions can
 
 The formal proof establishes the gap for every number of clauses, every positive variable count and every simplex dimension. It does not axiomatize an NP-hardness result, use a dimension formula from the literature, or require an external solver. The paper supplies the bit-complexity reduction from 3-SAT, the geometry of bases, and the separate graph result.
 
-## Running the check
 
-Use the commands in the [repository README](../README.md). The Lake manifest pins Mathlib and its dependencies. The direct compiler check builds an object file with warnings treated as errors. To reuse an installed, matching Lake package cache, set `MATHLIB_PACKAGES` to its packages directory before running `check.sh`. The script verifies Mathlib's commit. Both the cache command and the compiler run through [locked.sh](locked.sh).
+See [verification instructions](../STATUS.md) and the [nine axiom reports](axioms.log).
