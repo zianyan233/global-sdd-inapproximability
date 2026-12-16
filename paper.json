@@ -20,5 +20,6 @@
     }
   ],
   "verification": "Lean 4.33.1 checks the 3-CNF size gap for arbitrary real linear measurements and the constant-factor counting implication. The paper proves the bit and complexity bounds, nondegeneracy, total unimodularity, the separate cube-prior reduction and the threshold classification.",
-  "aiDisclosure": "AI tools assisted research, writing, formalization and internal checks. This independent preprint has not been externally peer reviewed."
+  "aiDisclosure": "AI tools assisted research, writing, formalization and internal checks. This independent preprint has not been externally peer reviewed.",
+  "zenodoDoi": "10.5281/zenodo.25265319"
 }
